@@ -1,0 +1,282 @@
+/* ===== RESET BÁSICO ===== */
+/* Remove margens e paddings padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* box-sizing: border-box faz com que padding não aumente o tamanho do elemento */
+}
+
+/* ===== VARIÁVEIS GLOBAIS (Modo Claro - Padrão) ===== */
+:root {
+    /* Cores principais - tema claro */
+    --cor-primaria: #4CAF50;      /* Verde - cor principal */
+    --cor-secundaria: #45a049;    /* Verde escuro - hover */
+    --cor-texto: #333333;         /* Cinza escuro - texto principal */
+    --cor-fundo: #ffffff;         /* Branco - fundo */
+    --cor-card: #f9f9f9;         /* Cinza claro - cards */
+    --cor-rodape: #333333;       /* Cinza escuro - rodapé */
+    --cor-texto-rodape: #ffffff; /* Branco - texto do rodapé */
+    --cor-sombra: rgba(0,0,0,0.1); /* Sombra suave */
+}
+
+/* ===== VARIÁVEIS (Modo Escuro) ===== */
+.dark-mode {
+    --cor-primaria: #45a049;      /* Verde escuro */
+    --cor-secundaria: #4CAF50;    /* Verde claro - hover */
+    --cor-texto: #f0f0f0;        /* Branco suave - texto */
+    --cor-fundo: #1a1a1a;        /* Preto suave - fundo */
+    --cor-card: #2d2d2d;         /* Cinza escuro - cards */
+    --cor-rodape: #111111;       /* Preto - rodapé */
+    --cor-texto-rodape: #ffffff; /* Branco - texto rodapé */
+    --cor-sombra: rgba(255,255,255,0.1); /* Sombra branca suave */
+}
+
+/* ===== ESTILOS GLOBAIS ===== */
+body {
+    font-family: Arial, sans-serif;
+    /* Fonte padrão do sistema */
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    /* Espaçamento entre linhas */
+    transition: all 0.3s ease;
+    /* Transição suave para mudanças de tema */
+}
+
+/* Container centralizador - usado em toda a página */
+.container {
+    max-width: 1200px;
+    /* Largura máxima */
+    margin: 0 auto;
+    /* Centraliza horizontalmente */
+    padding: 0 20px;
+    /* Espaçamento nas laterais */
+}
+
+/* ===== CABEÇALHO ===== */
+header {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* ===== MENU DE NAVEGAÇÃO ===== */
+nav {
+    background-color: var(--cor-card);
+    box-shadow: 0 2px 5px var(--cor-sombra);
+}
+
+nav ul {
+    list-style: none;
+    /* Remove as bolinhas da lista */
+    display: flex;
+    /* Ativa o flexbox */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    gap: 30px;
+    /* Espaçamento entre os itens */
+    padding: 15px 0;
+}
+
+nav ul li a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    /* Remove o sublinhado */
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+/* Efeito hover nos links do menu */
+nav ul li a:hover {
+    color: var(--cor-primaria);
+}
+
+/* ===== SEÇÕES ===== */
+section {
+    padding: 60px 0;
+    /* Espaçamento vertical das seções */
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+    color: var(--cor-primaria);
+}
+
+/* ===== SEÇÃO SOBRE ===== */
+.sobre-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.sobre-texto {
+    flex: 1;
+    /* Ocupa o espaço disponível */
+}
+
+.sobre-texto p {
+    margin-bottom: 20px;
+}
+
+/* Botão Saiba Mais */
+.btn {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    /* Bordas arredondadas */
+    font-size: 16px;
+    cursor: pointer;
+    /* Muda o cursor para "mãozinha" */
+    transition: all 0.3s ease;
+}
+
+/* Efeito hover no botão */
+.btn:hover {
+    background-color: var(--cor-secundaria);
+    transform: scale(1.05);
+    /* Aumenta levemente o tamanho */
+}
+
+/* Placeholder para imagem */
+.imagem-placeholder {
+    width: 300px;
+    height: 300px;
+    background-color: var(--cor-card);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+}
+
+/* ===== SEÇÃO PRODUTOS ===== */
+.grade-produtos {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* Permite quebra de linha em telas pequenas */
+}
+
+.card-produto {
+    background-color: var(--cor-card);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    flex: 1 1 250px;
+    /* Flex-grow: 1, Flex-shrink: 1, Flex-basis: 250px */
+    box-shadow: 0 5px 15px var(--cor-sombra);
+    transition: transform 0.3s;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+    /* Eleva o card */
+}
+
+.produto-imagem {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.preco {
+    color: var(--cor-primaria);
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.btn-comprar {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-comprar:hover {
+    background-color: var(--cor-secundaria);
+}
+
+/* ===== SEÇÃO CONTATO ===== */
+.contato-info {
+    text-align: center;
+    background-color: var(--cor-card);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+/* ===== BOTÃO DE TEMA ===== */
+.btn-tema-container {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.btn-tema {
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    padding: 10px 20px;
+    border: 2px solid var(--cor-primaria);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.btn-tema:hover {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+    background-color: var(--cor-rodape);
+    color: var(--cor-texto-rodape);
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+/* Media query para telas menores que 768px (celular) */
+@media (max-width: 768px) {
+    .sobre-conteudo {
+        flex-direction: column;
+        /* Muda para coluna em celular */
+        text-align: center;
+    }
+
+    nav ul {
+        flex-direction: column;
+        /* Menu vira coluna */
+        align-items: center;
+        gap: 10px;
+    }
+
+    .grade-produtos {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-produto {
+        width: 100%;
+        /* Ocupa 100% da largura */
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+}
